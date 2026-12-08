@@ -1,0 +1,10 @@
+@model Category
+@{ ViewData["Title"] = "Delete category"; }
+<h1>@ViewData["Title"]</h1>
+<section class="panel editor">
+    <partial name="_Record" model="Model" />
+    <p>Delete this category permanently?</p>
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+        <button class="btn btn-danger">Confirm deletion</button> <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+    </form>
+</section>

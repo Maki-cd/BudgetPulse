@@ -1,0 +1,21 @@
+@model List<Transaction>
+@{ ViewData["Title"] = "Transactions"; }
+<div class="page-head"><h1>Transactions</h1><a class="btn btn-primary" asp-action="Create">Add transaction</a></div>
+@if (Model.Count == 0)
+{
+    <p class="panel">You have no transactions yet.</p>
+}
+else
+{
+    <div class="table-responsive panel"><table class="table align-middle">
+        <thead><tr><th scope="col">Category</th><th scope="col">Amount</th><th scope="col">Date</th><th scope="col">Payment method</th><th scope="col">Notes</th><th scope="col">Actions</th></tr></thead>
+        <tbody>
+        @foreach (var row in Model)
+        {
+            <tr><td>@(row.Category?.Name)</td><td>@(row.Amount.ToString("N2"))</td><td>@(row.Date.ToString("yyyy-MM-dd"))</td><td>@(row.PaymentMethod)</td><td>@(row.Notes)</td>
+                <td><a asp-action="Details" asp-route-id="@row.Id">Details</a> · <a asp-action="Edit" asp-route-id="@row.Id">Edit</a></td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+}

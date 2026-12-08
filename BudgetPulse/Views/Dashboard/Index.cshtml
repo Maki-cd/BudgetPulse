@@ -1,0 +1,24 @@
+@model BudgetPulse.ViewModels.Dashboard
+@{ ViewData["Title"] = "Dashboard"; }
+<div class="page-head"><h1>Monthly overview</h1><a class="btn btn-primary" asp-controller="Transactions" asp-action="Create">Add transaction</a></div>
+<form method="get" class="month-picker"><label for="period">Reporting month</label> <input id="period" name="period" type="month" value="@Model.Month.ToString("yyyy-MM")" required /> <button class="btn btn-outline-secondary">Show month</button></form>
+<div class="metrics">
+@foreach (var metric in new[] { ("Income", Model.Income), ("Expenses", Model.Expenses), ("Net cash flow", Model.Net), ("Budget remaining", Model.Remaining) })
+{
+    <div class="panel"><span>@metric.Item1</span><strong>@metric.Item2.ToString("N2")</strong></div>
+}
+</div>
+<h2>Spending by category</h2>
+<p>Monthly limits total @Model.Budget.ToString("N2"). Budget utilization: @(Model.Utilization?.ToString("P1") ?? "Unavailable").</p>
+@if (Model.Categories.Count == 0)
+{
+    <p class="panel">No spending or budgets for this month.</p>
+}
+else
+{
+    <div class="panel table-responsive"><table class="table"><thead><tr><th>Category</th><th>Limit</th><th>Spent</th><th>Remaining</th></tr></thead>
+    <tbody>@foreach (var row in Model.Categories)
+    {
+        <tr><th scope="row">@row.Name</th><td>@(row.Limit?.ToString("N2") ?? "Unbudgeted")</td><td>@row.Spent.ToString("N2")</td><td>@(row.Remaining?.ToString("N2") ?? "—")</td></tr>
+    }</tbody></table></div>
+}

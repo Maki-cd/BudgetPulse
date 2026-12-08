@@ -29,3 +29,14 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+body { background: #f4f7f5; color: #183a32; }
+main { padding-top: 1.5rem; }
+h1,h2 { font-weight: 650; letter-spacing: -.025em; }
+.panel { background: white; border: 1px solid #d7e2dc; border-radius: .85rem; padding: 1.3rem; margin-block: 1rem; }
+.editor { max-width: 42rem; }
+.page-head, .month-picker { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; }
+.page-head { justify-content:space-between; }
+.metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); gap:1rem; }
+.metrics strong { display:block; font-size:1.6rem; font-variant-numeric:tabular-nums; }
+.btn-primary { --bs-btn-bg:#17634d; --bs-btn-border-color:#17634d; --bs-btn-hover-bg:#104e3c; }
+.welcome { padding:clamp(1.5rem,6vw,5rem); }

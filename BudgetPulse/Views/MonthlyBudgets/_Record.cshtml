@@ -1,0 +1,7 @@
+@model MonthlyBudget
+<dl>
+    <dt>Category</dt><dd>@(Model.Category?.Name)</dd>
+    <dt>Monthly limit</dt><dd>@(Model.LimitAmount.ToString("N2"))</dd>
+    <dt>Month</dt><dd>@(Model.Month)</dd>
+    <dt>Year</dt><dd>@(Model.Year)</dd>
+</dl>

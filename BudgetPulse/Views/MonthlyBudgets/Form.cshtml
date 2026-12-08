@@ -1,0 +1,28 @@
+@model BudgetPulse.ViewModels.MonthlyBudgetInput
+@{ ViewData["Title"] = (ViewContext.RouteData.Values["action"]?.ToString() == "Edit" ? "Edit" : "Add") + " monthly budget"; }
+<h1>@ViewData["Title"]</h1>
+<form method="post" class="panel editor" asp-action="@ViewContext.RouteData.Values["action"]" asp-route-id="@ViewContext.RouteData.Values["id"]">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" asp-items="Model.Choices" class="form-select"><option value="">Choose a category</option></select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LimitAmount" class="form-label"></label>
+        <input asp-for="LimitAmount" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="LimitAmount" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Month" class="form-label"></label>
+        <input asp-for="Month" class="form-control" />
+        <span asp-validation-for="Month" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary">Save monthly budget</button> <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

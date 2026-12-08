@@ -5,6 +5,7 @@ namespace BudgetPulse.Models
     public class Category
     {
         public int Id { get; set; }
+        public string UserId { get; set; } = string.Empty;
 
         [Required]
         [StringLength(50)]

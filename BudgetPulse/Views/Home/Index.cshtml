@@ -1,8 +1,5 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@{ ViewData["Title"] = "Home"; }
+<section class="panel welcome"><h1>Your monthly budget</h1>
+<p>Track income and expenses, set spending limits, and review your monthly balance.</p>
+<a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index">Open dashboard</a>
+</section>
