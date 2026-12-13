@@ -15,17 +15,19 @@ namespace BudgetPulse.Models
 
         [Required]
         [DataType(DataType.Date)]
+        [ValidTransactionDate]
         public DateTime Date { get; set; } = DateTime.Today;
 
         [Required]
-        [StringLength(30)]
+        [StringLength(50, ErrorMessage = "Payment method cannot exceed 50 characters.")]
+        [Display(Name = "Payment Method")]
         public string PaymentMethod { get; set; } = "Cash"; // Cash, GCash, Maya, Bank
 
         [StringLength(200)]
         public string? Notes { get; set; }
 
         // Foreign Key: Category
-        [Required]
+        [Required(ErrorMessage = "The Category field is required.")]
         [Display(Name = "Category")]
         public int CategoryId { get; set; }
         public Category? Category { get; set; }
@@ -33,5 +35,25 @@ namespace BudgetPulse.Models
         // Foreign Key: Logged-in User (ASP.NET Identity)
         public string UserId { get; set; } = string.Empty;
         public IdentityUser? User { get; set; }
+    }
+
+    public class ValidTransactionDateAttribute : ValidationAttribute
+    {
+        protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
+        {
+            if (value is DateTime date)
+            {
+                var minDate = new DateTime(2000, 1, 1);
+                var maxDate = DateTime.Today.AddYears(1);
+
+                if (date < minDate || date > maxDate)
+                {
+                    return new ValidationResult(
+                        $"Transaction date must be between {minDate:yyyy-MM-dd} and {maxDate:yyyy-MM-dd}.");
+                }
+            }
+
+            return ValidationResult.Success;
+        }
     }
 }

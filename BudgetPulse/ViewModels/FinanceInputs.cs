@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using BudgetPulse.Models;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -24,7 +25,7 @@ public sealed class MonthlyBudgetInput
     [Display(Name = "Expense category"), Range(1, int.MaxValue)]
     public int CategoryId { get; set; }
 
-    [Display(Name = "Monthly limit"), Range(typeof(decimal), "1", "10000000"), Cents]
+    [Display(Name = "Monthly spending ceiling"), Range(typeof(decimal), "1", "10000000"), Cents]
     public decimal LimitAmount { get; set; }
 
     [Range(1, 12)]
@@ -39,16 +40,16 @@ public sealed class MonthlyBudgetInput
 
 public sealed class TransactionInput
 {
-    [Display(Name = "Category"), Range(1, int.MaxValue)]
+    [Display(Name = "Category"), Range(1, int.MaxValue, ErrorMessage = "The Category field is required.")]
     public int CategoryId { get; set; }
 
     [Range(typeof(decimal), "0.01", "10000000"), Cents]
     public decimal Amount { get; set; }
 
-    [DataType(DataType.Date)]
+    [DataType(DataType.Date), ValidTransactionDate]
     public DateTime Date { get; set; } = DateTime.Today;
 
-    [Display(Name = "Payment method"), Required, StringLength(30)]
+    [Display(Name = "Payment method"), Required, StringLength(50, ErrorMessage = "Payment method cannot exceed 50 characters.")]
     public string PaymentMethod { get; set; } = "Cash";
 
     [StringLength(200)]

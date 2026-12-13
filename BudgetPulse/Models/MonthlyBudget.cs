@@ -9,10 +9,11 @@ namespace BudgetPulse.Models
         public int Id { get; set; }
 
         [Required]
-        [Range(1, 10000000, ErrorMessage = "Budget limit must be greater than 0.")]
+        [Range(1, 10000000, ErrorMessage = "Spending ceiling must be at least 1.")]
         [Column(TypeName = "decimal(18,2)")]
-        [Display(Name = "Monthly Limit")]
+        [Display(Name = "Monthly Spending Ceiling")] // Clarifies label
         public decimal LimitAmount { get; set; }
+
 
         [Required]
         [Range(1, 12)]
