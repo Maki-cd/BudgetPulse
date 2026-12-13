@@ -1,0 +1,35 @@
+@{ ViewData["Title"] = "Home"; }
+<section class="intro">
+    <div>
+        <span class="eyebrow">Personal budget tracker</span>
+        <h1>Your money,<br /><em>in focus.</em></h1>
+        <p>Track income and expenses, set monthly limits and see how much you have left to spend.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index">Open dashboard →</a>
+        }
+        else
+        {
+            <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Register">Create an account →</a>
+            <a class="signin" asp-area="Identity" asp-page="/Account/Login">Sign in</a>
+        }
+    </div>
+    <figure class="preview" aria-label="Example monthly budget">
+        <div class="page-head"><span>Budget remaining</span><small>Sample month</small></div>
+        <strong>12,450.00</strong>
+        <svg viewBox="0 0 440 148" aria-hidden="true">
+            <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#aaffbd" stop-opacity=".45"/><stop offset="1" stop-color="#aaffbd" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 20H440 M0 70H440 M0 120H440" stroke="#ffffff40" stroke-dasharray="4 5"/>
+            <path id="trend" fill="none" d="M0 12C38 12 26 30 67 30S100 54 132 54S157 46 177 49S199 74 233 74S275 88 303 88S332 76 350 81S390 110 430 110"/>
+            <path d="M0 12C38 12 26 30 67 30S100 54 132 54S157 46 177 49S199 74 233 74S275 88 303 88S332 76 350 81S390 110 430 110V148H0Z" fill="url(#fade)"/>
+            <use href="#trend" stroke="#bcff96" fill="none" stroke-width="4"/>
+            <circle cx="430" cy="110" r="6" fill="#bcff96" stroke="#fff" stroke-width="3"/>
+        </svg>
+        <div class="page-head"><span>17,550 spent</span><span>30,000 limit</span></div>
+    </figure>
+</section>
+<ol class="steps">
+    <li><h2>Organize categories</h2>Group your income and expenses by purpose, like salary or groceries.</li>
+    <li><h2>Set monthly limits</h2>Choose how much to spend in each expense category.</li>
+    <li><h2>Track spending</h2>Record each transaction and check your remaining budget.</li>
+</ol>

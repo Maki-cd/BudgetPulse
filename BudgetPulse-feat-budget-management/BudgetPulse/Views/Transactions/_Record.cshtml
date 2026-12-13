@@ -1,0 +1,8 @@
+@model Transaction
+<dl>
+    <dt>Category</dt><dd>@(Model.Category?.Name)</dd>
+    <dt>Amount</dt><dd>@(Model.Amount.ToString("N2"))</dd>
+    <dt>Date</dt><dd>@(Model.Date.ToString("yyyy-MM-dd"))</dd>
+    <dt>Payment method</dt><dd>@(Model.PaymentMethod)</dd>
+    <dt>Notes</dt><dd>@(Model.Notes)</dd>
+</dl>

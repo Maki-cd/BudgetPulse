@@ -1,0 +1,51 @@
+@model BudgetPulse.ViewModels.Dashboard
+@{ ViewData["Title"] = "Dashboard"; }
+
+@if (TempData["WarningMessage"] != null)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>Notice:</strong> @TempData["WarningMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<span class="eyebrow">@Model.Month.ToString("MMMM yyyy")</span><div class="page-head"><h1>Monthly overview</h1><a class="btn btn-primary" asp-controller="Transactions" asp-action="Create">Add transaction</a></div>
+<form method="get" class="month-picker"><label for="period">Reporting month</label> <input id="period" name="period" type="month" min="2000-01" max="2100-12" value="@Model.Month.ToString("yyyy-MM")" required /> <button class="btn btn-outline-secondary">Show month</button></form>
+
+<div class="metrics">
+@foreach (var metric in new[] { ("Income", Model.Income), ("Expenses", Model.Expenses), ("Net cash flow", Model.Net), ("Budget remaining", Model.Remaining) })
+{
+    var isOverBudget = metric.Item1 == "Budget remaining" && metric.Item2 < 0;
+    <div class="panel @(isOverBudget ? "border-danger bg-danger-subtle text-danger" : "")"
+         style="@(isOverBudget ? "border: 1px solid #dc3545; background-color: #f8d7da; color: #842029;" : "")">
+        <span>@(isOverBudget ? "Over budget" : metric.Item1)</span>
+        <strong>@((isOverBudget ? -metric.Item2 : metric.Item2).ToString("N2"))</strong>
+    </div>
+}
+</div>
+
+<div class="page-head"><h2>Spending by category</h2><a asp-controller="MonthlyBudgets" asp-action="Index">Manage budgets →</a></div>
+@if (Model.Utilization is decimal used)
+{
+    <progress aria-label="Budget used" max="100" value="@((used * 100).ToString(System.Globalization.CultureInfo.InvariantCulture))"></progress>
+}
+<p>Monthly limits total @Model.Budget.ToString("N2"). Budget used @(Model.Utilization?.ToString("P1") ?? "Unavailable").</p><p>Expenses without a limit count toward total expenses but leave your remaining budget unchanged.</p>
+
+@if (Model.Categories.Count == 0)
+{
+    <p class="panel">No spending or budgets for this month. <a asp-controller="MonthlyBudgets" asp-action="Create">Set a monthly limit</a></p>
+}
+else
+{
+    <div class="panel table-responsive"><table class="table"><thead><tr><th>Category</th><th>Limit</th><th>Spent</th><th>Remaining</th></tr></thead>
+    <tbody>@foreach (var row in Model.Categories)
+    {
+        var rowOver = row.Remaining.HasValue && row.Remaining.Value < 0;
+        <tr class="@(rowOver ? "table-danger" : "")">
+            <th scope="row">@row.Name</th>
+            <td>@(row.Limit?.ToString("N2") ?? "Unbudgeted")</td>
+            <td>@row.Spent.ToString("N2")</td>
+            <td class="@(rowOver ? "text-danger fw-bold" : "")">@(row.Remaining?.ToString("N2") ?? "—")</td>
+        </tr>
+    }</tbody></table></div>
+}

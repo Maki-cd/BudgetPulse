@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BudgetPulse</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+</head>
+<body>
+    <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#085748"/><path d="M5 19h7l4-10 5 18 4-10h6" fill="none" stroke="#bcff96" stroke-width="3" stroke-linejoin="round"/></svg> BudgetPulse</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div id="navbarSupportedContent" class="navbar-collapse collapse  justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        
+                        @if (User.Identity?.IsAuthenticated == true) {
+                            <li><a class="nav-link" asp-area="" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "page" : null)" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                            <li><a class="nav-link" asp-area="" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Transactions" ? "page" : null)" asp-controller="Transactions" asp-action="Index">Transactions</a></li>
+                            <li><a class="nav-link" asp-area="" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "MonthlyBudgets" ? "page" : null)" asp-controller="MonthlyBudgets" asp-action="Index">Budgets</a></li>
+                            <li><a class="nav-link" asp-area="" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Categories" ? "page" : null)" asp-controller="Categories" asp-action="Index">Categories</a></li>
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "page" : null)" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main id="content" role="main" class="pb-3">
+            @if (TempData["Status"] is string message) { <p class="alert alert-info" role="status">@message</p> }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            &copy; 2026 - BudgetPulse - <a asp-area="" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "page" : null)" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+

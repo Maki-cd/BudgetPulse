@@ -1,0 +1,13 @@
+@{ ViewData["Title"] = "Privacy"; }
+<h1>Privacy</h1>
+<section class="panel editor">
+    <h2>Your records</h2>
+    <p>BudgetPulse associates categories, monthly budgets and transactions with your account. Avoid entering card numbers or passwords in payment methods and notes.</p>
+    <h2>Manage your data</h2>
+    <p>Open a record’s Details page to edit or permanently delete it. Remove linked budgets and transactions before deleting their category.</p>
+    <p>On shared devices, sign out when you finish.</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-area="Identity" asp-page="/Account/Manage/PersonalData">Manage personal data</a>
+    }
+</section>

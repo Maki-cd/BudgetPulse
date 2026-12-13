@@ -1,0 +1,23 @@
+@page
+@model Microsoft.AspNetCore.Identity.UI.V5.Pages.Account.Internal.LoginModel
+@{ ViewData["Title"] = "Sign in"; }
+<section class="panel editor mx-auto">
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label"></label>
+            <input asp-for="Input.Email" class="form-control" autocomplete="username" required />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label"></label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" required />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-3"><input class="form-check-input" asp-for="Input.RememberMe" /><label class="form-check-label" asp-for="Input.RememberMe"></label></div>
+        <button class="btn btn-primary">@ViewData["Title"]</button>
+        <a class="btn btn-link" asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a>
+    </form>
+</section>
+@section Scripts { <partial name="/Views/Shared/_ValidationScriptsPartial.cshtml" /> }
